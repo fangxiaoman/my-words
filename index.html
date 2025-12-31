@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>智能背单词助手</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; display: flex; justify-content: center; padding: 40px; background-color: #f0f2f5; }
+        #app { width: 500px; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .progress-container { margin-bottom: 20px; }
+        progress { width: 100%; height: 10px; border-radius: 5px; accent-color: #3498db; }
+        .stats-text { display: flex; justify-content: space-between; font-size: 12px; color: #666; margin-top: 5px; }
+        .word-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .word-box { display: flex; align-items: center; gap: 15px; }
+        .word { font-size: 38px; font-weight: bold; color: #1a1a1a; }
+        #phonetic { color: #7f8c8d; font-family: 'Arial'; font-size: 18px; margin-bottom: 15px; }
+        .speaker-icon { cursor: pointer; font-size: 20px; color: #3498db; padding: 8px; border-radius: 50%; background: #f0faff; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; border: none; }
+        .speaker-icon:hover { background: #3498db; color: white; }
+        .view-count { font-size: 12px; color: #3498db; background: #eaf2f8; padding: 2px 10px; border-radius: 10px; }
+        .translation { font-size: 18px; color: #444; margin: 15px 0; line-height: 1.5; font-weight: 500; border-bottom: 1px dashed #eee; padding-bottom: 15px; }
+        .phrases { font-size: 14px; color: #666; background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #3498db; margin-bottom: 20px; }
+        .controls { display: flex; gap: 10px; margin-bottom: 25px; }
+        button { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.2s; }
+        .btn-next { background-color: #3498db; color: white; }
+        .btn-easy { background-color: #ecf0f1; color: #7f8c8d; }
+        button:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .related-section { border-top: 1px solid #eee; padding-top: 20px; }
+        .related-title { font-size: 13px; color: #999; margin-bottom: 12px; font-style: italic; }
+        .related-item { display: flex; align-items: center; background: #fff; padding: 10px 12px; border-radius: 8px; cursor: pointer; margin-bottom: 8px; border: 1px solid #ebeef5; transition: 0.2s; }
+        .related-item:hover { border-color: #3498db; background: #f0faff; }
+        .rel-w { font-weight: bold; color: #2c3e50; min-width: 95px; }
+        .rel-t { font-size: 13px; color: #7f8c8d; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="progress-container">
+        <progress id="study-progress" value="0" max="100"></progress>
+        <div class="stats-text"><span id="progress-percent">0%</span><span id="count-summary">0 / 0</span></div>
+    </div>
+    <div class="controls">
+        <button class="btn-next" onclick="showNextWord()">下一个</button>
+        <button class="btn-easy" onclick="markAsEasy()">太简单了</button>
+    </div>
+    <div id="word-display">
+        <div class="word-header">
+            <div class="word-box">
+                <div class="word" id="current-word">...</div>
+                <button class="speaker-icon" onclick="speakCurrentWord()">📢</button>
+            </div>
+            <div class="view-count" id="view-count-tag">0</div>
+        </div>
+        <div id="phonetic">[/.../]</div>
+        <div class="translation" id="current-translation"></div>
+        <div id="current-phrases" class="phrases"></div>
+    </div>
+    <div class="related-section">
+        <div class="related-title">深度联想（点击跳转）：</div>
+        <div id="related-words-container"></div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
